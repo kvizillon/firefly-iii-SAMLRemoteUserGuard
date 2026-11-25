@@ -7,7 +7,7 @@ This package provides **SAML 2.0 authentication** for [Firefly III](https://www.
 
 This solution doesn't require modifying Firefly III core — it's a drop-in replacement that uses the existing authentication architecture.
 
-> **Tested with** – [SimpleSAMLphp](https://github.com/simplesamlphp/simplesamlphp) as the Identity Provider.
+> **Tested with** Firefly III 6.7.9 and [SimpleSAMLphp](https://github.com/simplesamlphp/simplesamlphp) as the Identity Provider.
 
 ---
 
@@ -89,7 +89,7 @@ Add the `guard_type` line after the existing `guard_email` setting:
     'guard_email'      => env('AUTHENTICATION_GUARD_EMAIL'),
     
     //ADD:
-    'guard_type'       => envDefaultWhenEmpty(env('AUTHENTICATION_GUARD_TYPE'), 'remote_user'),
+    'guard_type'       => env_default_when_empty(env('AUTHENTICATION_GUARD_TYPE'), 'remote_user'),
 
 Then replace the `remote_user_guard` definition:
 
@@ -107,8 +107,9 @@ Then replace the `remote_user_guard` definition:
 
 #### 6. Register the guard in `app/Providers/AuthServiceProvider.php`
 
-Add the `use` statement and the `Auth::extend()` call inside the `boot()` method:
+Add the `use` statements and the `Auth::extend()` call inside the `boot()` method:
 
+    use Illuminate\Support\Facades\Auth;
     use FireflyIII\Support\Authentication\SamlRemoteUserGuard;
 
     // Inside boot() method
@@ -272,5 +273,3 @@ This project is licensed under the MIT License – see the [LICENSE](LICENSE) fi
 The original Firefly III is licensed under the [AGPL-3.0](https://github.com/firefly-iii/firefly-iii/blob/main/LICENSE).
 
 ---
-
-**Built with ❤️ for the Firefly III community**
