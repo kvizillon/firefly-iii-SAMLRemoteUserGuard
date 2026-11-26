@@ -48,15 +48,13 @@ class SamlRemoteUserGuard extends RemoteUserGuard
 
     /**
      * Create a new SAML Remote User Guard instance.
-     *
-     * @param UserProvider $provider
-     * @param Application $app
      */
-    public function __construct(UserProvider $provider, Application $app)
+    public function __construct(UserProvider $provider)
     {
-        parent::__construct($provider, $app);
-        $this->request = $app['request'];
-        Log::debug('SamlRemoteUserGuard constructed');
+        parent::__construct($provider);
+        $this->request = request();
+        Log::debug(sprintf('Created SamlRemoteUserGuard for %s "%s"', app()->get('request')?->getMethod(), app()->get('request')?->getRequestUri()));
+
     }
 
     /**
