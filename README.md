@@ -105,21 +105,20 @@ Then replace the `remote_user_guard` definition:
         'provider' => 'users',
     ],
 
-#### 6. Register the guard in `app/Providers/AuthServiceProvider.php`
+#### 6. Register the guard in `app/Providers/AppServiceProvider.php`
 
-Add the `use` statements and the `Auth::extend()` call inside the `boot()` method:
-
-    use Illuminate\Support\Facades\Auth;
+Add the `use` statement and the `Auth::extend()` call inside the `boot()` method:
+    
+    // 6.1 Add after 'namespace FireflyIII\Providers;'
+    
     use FireflyIII\Support\Authentication\SamlRemoteUserGuard;
 
-    // Inside boot() method
-    Auth::extend(
-        'saml_remote_user_guard',
-        static fn ($app, string $name, array $config): SamlRemoteUserGuard => new SamlRemoteUserGuard(
-            Auth::createUserProvider($config['provider']),
-            $app
-        )
-    );
+    // 6.2 Add inside boot() method after 'Auth::extend('remote_user_guard' ....'
+
+        Auth::extend('saml_remote_user_guard', function (Application $app, string $name, array $config): SamlRemoteUserGuard {
+            return new SamlRemoteUserGuard(Auth::createUserProvider($config['provider']));
+        });
+
 
 #### 7. Configure your `.env` file
 
